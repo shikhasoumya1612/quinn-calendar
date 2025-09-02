@@ -1,12 +1,12 @@
-import { useEffect, useState, useRef } from 'react';
-import '../assets/css/Calendar.css';
-import { journalData } from '../data/journalData';
-import JournalModal from './JournalModal';
-import type { Day, Week } from '../types';
-import JournalCalendarEntry from './JournalCalendarEntry';
+import { useEffect, useState, useRef } from "react";
+import "../assets/css/Calendar.css";
+import { journalData } from "../data/journalData";
+import JournalModal from "./JournalModal";
+import type { Day, Week } from "../types";
+import JournalCalendarEntry from "./JournalCalendarEntry";
 
 const Calendar = () => {
-  const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const [selectedJournal, setSelectedJournal] = useState<any | null>(null);
   const [weeks, setWeeks] = useState<Week[]>([]);
   const [currentMonth, setCurrentMonth] = useState<{
@@ -72,7 +72,7 @@ const Calendar = () => {
     const { scrollTop, clientHeight } = container;
     console.log(scrollTop, clientHeight);
 
-    const rows = Array.from(container.querySelectorAll('.calendar-row'));
+    const rows = Array.from(container.querySelectorAll(".calendar-row"));
     const counts: Record<string, number> = {};
 
     rows.forEach((row) => {
@@ -80,7 +80,7 @@ const Calendar = () => {
       const containerRect = container.getBoundingClientRect();
 
       if (rect.bottom > containerRect.top && rect.top < containerRect.bottom) {
-        const cells = row.querySelectorAll('.calendar-cell');
+        const cells = row.querySelectorAll(".calendar-cell");
         cells.forEach((cell) => {
           const dateStr = (cell as HTMLElement).dataset.date;
           if (dateStr) {
@@ -102,7 +102,7 @@ const Calendar = () => {
     });
 
     if (maxKey) {
-      const [year, month] = maxKey.split('-').map(Number);
+      const [year, month] = (maxKey as string).split("-").map(Number);
       setCurrentMonth({ year, month });
     }
   };
@@ -110,9 +110,9 @@ const Calendar = () => {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    container.addEventListener('scroll', updateVisibleMonth);
+    container.addEventListener("scroll", updateVisibleMonth);
     updateVisibleMonth();
-    return () => container.removeEventListener('scroll', updateVisibleMonth);
+    return () => container.removeEventListener("scroll", updateVisibleMonth);
   }, []);
 
   useEffect(() => {
@@ -174,38 +174,38 @@ const Calendar = () => {
   })();
 
   const findJournalForDate = (day: Day) => {
-    const dStr = day.date.toLocaleDateString('en-GB');
+    const dStr = day.date.toLocaleDateString("en-GB");
     return journalData.find((j) => j.date === dStr);
   };
 
   return (
     <>
       {currentMonth && (
-        <div className='current-month-banner'>
+        <div className="current-month-banner">
           {new Date(currentMonth.year, currentMonth.month).toLocaleString(
-            'default',
-            { month: 'long', year: 'numeric' }
+            "default",
+            { month: "long", year: "numeric" }
           )}
         </div>
       )}
 
-      <div className='days-row'>
+      <div className="days-row">
         {weekDays.map((d) => (
-          <div key={d} className='day-label'>
+          <div key={d} className="day-label">
             {d}
           </div>
         ))}
       </div>
       <div
-        className='calendar-scroll-container'
+        className="calendar-scroll-container"
         ref={containerRef}
         onScroll={handleScroll}
         onWheel={handleWheel}
         onTouchMove={handleTouchMove}
       >
-        <div className='calendar-grid'>
+        <div className="calendar-grid">
           {weeks.map((week, i) => (
-            <div className='calendar-row' key={i}>
+            <div className="calendar-row" key={i}>
               {week.map((day, j) => {
                 const journal = findJournalForDate(day);
                 const isFirstDay = day.date.getDate() === 1;
@@ -214,16 +214,16 @@ const Calendar = () => {
                     key={j}
                     data-date={day.date.toISOString()}
                     className={`calendar-cell 
-                      ${!day.isCurrentMonth ? 'disabled' : ''} 
-                      ${day.isToday ? 'today' : ''}`}
+                      ${!day.isCurrentMonth ? "disabled" : ""} 
+                      ${day.isToday ? "today" : ""}`}
                   >
                     <span
-                      className={`date-number ${isFirstDay ? 'first-day' : ''}`}
+                      className={`date-number ${isFirstDay ? "first-day" : ""}`}
                     >
                       {isFirstDay
                         ? `${day.date.getDate()} ${day.date.toLocaleString(
-                            'default',
-                            { month: 'short' }
+                            "default",
+                            { month: "short" }
                           )}`
                         : day.date.getDate()}
                     </span>
