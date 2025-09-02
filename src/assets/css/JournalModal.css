@@ -1,0 +1,145 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-carousel-container {
+  position: relative;
+  width: 100vw;
+}
+
+.close-btn {
+  position: absolute;
+  top: -20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.modal-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.modal-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-content {
+  flex: 0 0 auto;
+  width: 420px;
+  max-width: 90%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: scale(0.8);
+  opacity: 0.5;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.modal-content.selected {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: #000;
+}
+
+.modal-details {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.categories-circle {
+  display: flex;
+  gap: 6px;
+}
+
+.circle-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.stars {
+  font-size: 1.2rem;
+  color: #f5c518;
+}
+
+.date-text {
+  font-weight: bold;
+  margin: 0;
+}
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #444;
+}
+
+.view-post-btn {
+  background: #fff;
+  color: #000;
+  padding: 10px;
+  border: none;
+  border-top: 1px solid #ddd;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.view-post-btn:hover {
+  background: #f5f5f5;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 85%;
+    margin: 0 auto;
+  }
+}
